@@ -11,6 +11,7 @@
   "dependencies": {
     "@clerk/nextjs": "^7.15.2",
     "@prisma/client": "^6.19.3",
+    "axios": "^1.22.0",
     "cloudinary": "^2.12.0",
     "next": "16.5.3",
     "next-cloudinary": "^7.1.1",
