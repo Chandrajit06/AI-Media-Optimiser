@@ -30,14 +30,14 @@ export default function VideoUpload() {
         formData.append("description", description);
         formData.append("originalSize", file.size.toString());
 
-        try{
-            const response = await axios.post("/api/video-upload", formData);
-            router.push("/");
-        }
-        catch(error){
-            console.log(error)
-        }
-        finally{
+        try {
+            await axios.post("/api/video-upload", formData);
+            router.push("/home");
+        } catch (error) {
+            console.log(error);
+            const message = axios.isAxiosError(error) ? error.response?.data?.error : undefined;
+            alert(message || "Failed to upload video");
+        } finally {
             setIsUploading(false);
         }
     }

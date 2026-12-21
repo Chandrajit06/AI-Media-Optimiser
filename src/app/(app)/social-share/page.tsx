@@ -8,7 +8,6 @@ const socialFormats = {
     "Twitter Post (16:9)": { width: 1200, height: 675, aspectRatio: "16:9" },
     "Twitter Header (3:1)": { width: 1500, height: 500, aspectRatio: "3:1" },
     "Facebook Cover (205:78)": { width: 820, height: 312, aspectRatio: "205:78" },
-    "LinkedIn Post (1.91:1)": { width: 1200, height: 627, aspectRatio: "1.91:1" },
 };
 
 type SocialFormat = keyof typeof socialFormats;
@@ -135,16 +134,17 @@ export default function SocialShare() {
                                         </div>
                                     )}
                                     <CldImage
-                                        width = {socialFormats[selectedFormat].width}
-                                        height = {socialFormats[selectedFormat].height}
-                                        src = {uploadedImage}
-                                        sizes = "100vw"
-                                        alt = "transformed image"
-                                        crop = "fill"
-                                        aspectRatio = {socialFormats[selectedFormat].aspectRatio}
-                                        gravity = "auto"
-                                        ref = {imageRef}
-                                        onLoad = {() => setIsTransforming(false)}
+                                        width={socialFormats[selectedFormat].width}
+                                        height={socialFormats[selectedFormat].height}
+                                        src={uploadedImage}
+                                        sizes="100vw"
+                                        alt="transformed image"
+                                        crop="fill"
+                                        aspectRatio={socialFormats[selectedFormat].aspectRatio}
+                                        gravity="auto"
+                                        format="png"
+                                        ref={imageRef}
+                                        onLoad={() => setIsTransforming(false)}
                                     />
                                 </div>
                             </div>

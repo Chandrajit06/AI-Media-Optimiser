@@ -3,8 +3,10 @@ import { Suspense } from 'react'
 
 export default function Page() {
   return (
-    <Suspense>
-      <SignIn />
-    </Suspense>
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <Suspense>
+        <SignIn />
+      </Suspense>
+    </div>
   )
 }
