@@ -9,7 +9,7 @@ export default function VideoUpload() {
     const [description, setDescription] = useState("");
     const [isUploading, setIsUploading] = useState(false);
     const router = useRouter();
-    const MAX_FILE_SIZE = 70*1024*1024
+    const MAX_FILE_SIZE = 40*1024*1024
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -70,7 +70,7 @@ export default function VideoUpload() {
                 </div>
                 <div>
                     <label className="label">
-                        <span className="label-text">Video File</span>
+                        <span className="label-text">Video File (under 5MB)</span>
                     </label>
                     <input
                         type="file"
